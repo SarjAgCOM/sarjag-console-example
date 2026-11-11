@@ -1,0 +1,43 @@
+{
+  "name": "sarjag-console-example",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Şarjağ EV charging API Next.js example — Türkiye şarj istasyonu API'si (Eşarj, ZES, Trugo, WAT) ile istasyon listesi, detay ve anlık soket durumu",
+  "keywords": [
+    "sarjag",
+    "ev-charging",
+    "charging-station-api",
+    "sarj-istasyonu",
+    "electric-vehicle",
+    "nextjs",
+    "typescript",
+    "esarj",
+    "zes",
+    "trugo",
+    "wat",
+    "turkey"
+  ],
+  "homepage": "https://github.com/SarjAgCOM/sarjag-console-example#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SarjAgCOM/sarjag-console-example.git"
+  },
+  "scripts": {
+    "dev": "next dev -p 3200",
+    "build": "next build",
+    "start": "next start -p 3200",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.4.5",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}

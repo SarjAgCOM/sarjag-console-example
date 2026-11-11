@@ -1,4 +1,4 @@
-# Şarjağ API Next.js Örneği — Türkiye Şarj İstasyonu API'si (Eşarj, ZES, Trugo, WAT)
+# Şarjağ API Next.js Örneği — Türkiye Şarj İstasyonu API'si (Eşarj, ZES, Trugo, WAT, Astor)
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)

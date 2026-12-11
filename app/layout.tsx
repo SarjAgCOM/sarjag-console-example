@@ -16,8 +16,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <strong>
               <Link href="/">⚡ Şarjağ API örneği</Link>
             </strong>
-            <span className="muted">Next.js · App Router</span>
-            <a href="https://console.sarjag.com/dashboard/docs" style={{ marginLeft: "auto" }}>
+            <nav>
+              <Link href="/">Şarj ağları</Link>
+              <Link href="/vehicles">Araçlar</Link>
+              <Link href="/route-plan">Rota planı</Link>
+            </nav>
+            <a className="docs" href="https://console.sarjag.com/docs">
               API dokümantasyonu ↗
             </a>
           </div>

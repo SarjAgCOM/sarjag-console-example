@@ -5,7 +5,8 @@ import { attempt, sarjag } from "@/lib/sarjag";
 const PAGE_SIZE = 50;
 
 /**
- * Bir markanın istasyonları: GET /providers/:provider/stations?city=&powerType=
+ * Bir markanın istasyonları: GET /providers/:provider/stations?city=&powerType=&country=
+ * Avrupa markaları birden çok ülkede istasyon işletir; onlarda `country` (ör. NO) ile tek ülke istenir.
  * Liste 10 dakika önbelleğe alınır (lib/sarjag.ts → revalidate: 600); filtre/sayfa değiştirmek
  * aynı sorgu için yeni token harcatmaz.
  */
@@ -14,7 +15,7 @@ export default async function ProviderPage({
   searchParams,
 }: {
   params: Promise<{ provider: string }>;
-  searchParams: Promise<{ city?: string; powerType?: string; page?: string }>;
+  searchParams: Promise<{ city?: string; powerType?: string; country?: string; page?: string }>;
 }) {
   const { provider } = await params;
   const sp = await searchParams;
@@ -22,7 +23,13 @@ export default async function ProviderPage({
   const powerType = sp.powerType === "AC" || sp.powerType === "DC" ? sp.powerType : undefined;
   const page = Math.max(1, Number(sp.page) || 1);
 
-  const res = await attempt(() => sarjag.stations(provider, { city, powerType }));
+  // Markanın bölgesi (TR / EU) ücretsiz /providers listesinden; 1 saat önbellekte.
+  const all = await attempt(() => sarjag.providers("all"));
+  const isEurope = all.data?.data.find((p) => p.id === provider)?.region === "EU";
+  const euCountries = isEurope ? ((await attempt(() => sarjag.countries())).data?.regions.find((r) => r.id === "EU")?.countries ?? []) : [];
+  const country = isEurope ? sp.country?.trim().toUpperCase() || undefined : undefined;
+
+  const res = await attempt(() => sarjag.stations(provider, { city, powerType, country }));
 
   return (
     <>
@@ -32,12 +39,23 @@ export default async function ProviderPage({
       <h1>{res.data?.provider.name ?? provider}</h1>
       <p className="muted">
         <code>GET /providers/{provider}/stations</code>
+        {isEurope ? " · Avrupa markası" : null}
         {res.data ? ` · ${res.data.count.toLocaleString("tr-TR")} istasyon · güncellendi ${new Date(res.data.fetchedAt).toLocaleString("tr-TR")}` : null}
       </p>
 
       {/* Basit GET formu: filtreler URL'e yazılır, sayfa sunucuda yeniden render edilir. */}
       <form className="filters">
-        <input name="city" placeholder="Şehir (ör. İstanbul)" defaultValue={city} />
+        {isEurope ? (
+          <select name="country" defaultValue={country ?? ""}>
+            <option value="">Tüm ülkeler</option>
+            {euCountries.map((c) => (
+              <option key={c.code} value={c.code}>
+                {c.name} ({c.code})
+              </option>
+            ))}
+          </select>
+        ) : null}
+        <input name="city" placeholder={isEurope ? "Şehir (ör. Oslo)" : "Şehir (ör. İstanbul)"} defaultValue={city} />
         <select name="powerType" defaultValue={powerType ?? ""}>
           <option value="">AC + DC</option>
           <option value="AC">Yalnızca AC</option>
@@ -81,7 +99,7 @@ export default async function ProviderPage({
               </tbody>
             </table>
           </div>
-          <Pager page={page} total={res.data.data.length} query={{ city, powerType }} provider={provider} />
+          <Pager page={page} total={res.data.data.length} query={{ city, powerType, country }} provider={provider} />
           <UsageNote usage={res.usage} />
         </>
       )}

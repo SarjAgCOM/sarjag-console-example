@@ -191,3 +191,67 @@ pre {
   font-family: var(--mono);
   font-size: 12px;
 }
+
+header.top nav {
+  display: flex;
+  gap: 14px;
+  margin-left: 16px;
+}
+header.top .docs {
+  margin-left: auto;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 12px;
+}
+.tabs a {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+}
+.tabs a[aria-current="page"] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+.badge.up::before {
+  background: var(--ok);
+}
+.badge.degraded::before {
+  background: var(--busy);
+}
+.badge.down::before {
+  background: var(--bad);
+}
+
+.gallery {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+.gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  display: block;
+}
+
+form.stack {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  margin: 16px 0;
+}
+form.stack label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+form.stack button {
+  align-self: end;
+}

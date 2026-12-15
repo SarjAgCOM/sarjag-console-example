@@ -1,0 +1,12 @@
+node_modules
+.expo
+dist
+expo-env.d.ts
+.env
+.env.local
+*.tsbuildinfo
+.DS_Store
+
+# npx expo run:ios / run:android ile üretilir
+/ios
+/android

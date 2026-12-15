@@ -7,7 +7,7 @@
 **Türkiye'deki elektrikli araç (EV) şarj istasyonlarını tek bir API ile listeleyen, istasyon detayını ve
 soketlerin anlık doluluk durumunu gösteren açık kaynak Next.js örnek uygulaması.**
 
-Bu repo, [Şarjağ](https://console.sarjag.com) şarj istasyonu API'sini bir **Next.js App Router** projesinde
+Bu örnek, [Şarjağ](https://console.sarjag.com) şarj istasyonu API'sini bir **Next.js App Router** projesinde
 güvenli ve token dostu şekilde nasıl kullanacağınızı adım adım gösterir. Eşarj, ZES, Trugo, WAT ve diğer
 şarj ağlarının istasyonları **aynı JSON şemasıyla** gelir; her ağ için ayrı entegrasyon yazmanız gerekmez.
 
@@ -15,6 +15,8 @@ güvenli ve token dostu şekilde nasıl kullanacağınızı adım adım gösteri
 > List charging stations from Turkish networks (Eşarj, ZES, Trugo, WAT) with one unified schema, show station
 > details and fetch live connector availability — while keeping your API key on the server.
 > See [English summary](#english-summary).
+
+Mobil uygulama mı geliştiriyorsunuz? Aynı API'nin [React Native (Expo) örneğine](../react-native) bakın.
 
 ---
 
@@ -66,7 +68,7 @@ güvenli ve token dostu şekilde nasıl kullanacağınızı adım adım gösteri
 
    ```bash
    git clone https://github.com/SarjAgCOM/sarjag-console-example.git
-   cd sarjag-console-example
+   cd sarjag-console-example/nextjs
    npm install
    ```
 
@@ -236,7 +238,7 @@ Hayır. Anahtar gizli bir sırdır; bu örnekteki gibi sunucuda (Server Componen
 
 **Başka framework'lerle kullanılabilir mi?**
 Evet. API düz REST + JSON'dur; Node.js, Python, PHP, Go, mobil uygulamalar veya cURL ile çağrılabilir.
-Bu repo yalnızca Next.js için hazır bir başlangıç noktasıdır.
+Bu repoda Next.js'in yanında bir [React Native (Expo) örneği](../react-native) de var.
 
 ## English summary
 
@@ -253,7 +255,7 @@ Bu repo yalnızca Next.js için hazır bir başlangıç noktasıdır.
 
 ```bash
 git clone https://github.com/SarjAgCOM/sarjag-console-example.git
-cd sarjag-console-example && npm install
+cd sarjag-console-example/nextjs && npm install
 cp .env.example .env.local   # add SARJAG_API_KEY
 npm run dev                  # http://localhost:3200
 ```

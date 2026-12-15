@@ -17,10 +17,11 @@
     "wat",
     "turkey"
   ],
-  "homepage": "https://github.com/SarjAgCOM/sarjag-console-example#readme",
+  "homepage": "https://github.com/SarjAgCOM/sarjag-console-example/tree/main/nextjs#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/SarjAgCOM/sarjag-console-example.git"
+    "url": "https://github.com/SarjAgCOM/sarjag-console-example.git",
+    "directory": "nextjs"
   },
   "scripts": {
     "dev": "next dev -p 3200",
